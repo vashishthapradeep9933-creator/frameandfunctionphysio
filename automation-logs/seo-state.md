@@ -86,6 +86,6 @@
   - `sitemap.xml` (`lastmod` -> `2026-12-18`)
   - `automation-logs/seo-state.md` (initialized)
 - **Validation:** HTML DOCTYPE/root tags, ID uniqueness, hash links, JSON-LD syntax, and `sitemap.xml`/`llms.txt` all passed.
-- **Deployment:** Staged locally (live deployment via `deploy_to_live.bat` / Vercel pending owner run or Vercel CLI auth).
+- **Deployment:** Live on Vercel production (`https://frameandfunctionphysio.com`, deployment `dpl_7jcRXLBshad9hqTkgsm2wYXUt68j`, GitHub commit `1bd9a0c` on `origin master`). Verified live `<!DOCTYPE html>`, `<html lang="en-IN">`, `/llms.txt`, and `/sitemap.xml`.
 - **Rollback Notes:** `git checkout -- index.html sitemap.xml` and delete `llms.txt` + `automation-logs/seo-state.md`.
 - **Next Queued Priority:** Resolve P0 solo-practitioner `#team` placeholder (`Dr. [CONSULTANT_NAME]`) and timings consistency (`Mon–Sat` vs `Mon–Sun`), then execute first P1 SEO/AEO/GEO metadata & entity pass on `/`.
