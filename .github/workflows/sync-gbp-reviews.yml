@@ -1,0 +1,76 @@
+name: Sync Live GBP Google Reviews
+
+on:
+  schedule:
+    # Runs daily at 08:00 AM IST (02:30 UTC)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check GBP API secrets
+        id: check_secrets
+        env:
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
+          GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
+        run: |
+          if [ -z "$GBP_CLIENT_ID" ] || [ -z "$GBP_CLIENT_SECRET" ] || [ -z "$GBP_REFRESH_TOKEN" ] || [ -z "$GBP_ACCOUNT_ID" ] || [ -z "$GBP_LOCATION_ID" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "GBP API secrets are not yet configured in GitHub Secrets. Skipping review sync."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch real GBP reviews and update index.html
+        if: steps.check_secrets.outputs.configured == 'true'
+        env:
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
+          GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
+        run: node scripts/sync-gbp-reviews.mjs
+
+      - name: Commit and push updated reviews
+        if: steps.check_secrets.outputs.configured == 'true'
+        id: git_push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet index.html; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No review changes detected."
+          else
+            git add index.html
+            git commit -m "ci: sync live GBP Google reviews"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy to Vercel production (if VERCEL_TOKEN is set)
+        if: steps.check_secrets.outputs.configured == 'true' && steps.git_push.outputs.changed == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npx vercel --prod --yes --token="$VERCEL_TOKEN"
+          else
+            echo "VERCEL_TOKEN not set; skipping automatic Vercel CLI deploy."
+          fi

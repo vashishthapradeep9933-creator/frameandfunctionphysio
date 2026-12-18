@@ -86,7 +86,7 @@
   - `sitemap.xml`: Updated `<lastmod>` to `2026-12-19`.
   - `llms.txt`: Added `Mon – Sun` clinic hours, Google Reviews URL, and `Last Updated: 2026-12-19`.
 - **Validation:** Verified HTML structure, unique IDs, `<title>`/`<meta description>` lengths, 8-item visible-to-JSON-LD FAQ parity, and NAP/hours consistency across `index.html`, `sitemap.xml`, and `llms.txt`.
-- **Deployment:** **STAGED LOCALLY** (unattended `run_command` permission denied for `git add/commit/push` and Vercel CLI deploy; live site `https://frameandfunctionphysio.com` still serves commit `1bd9a0c` from 2026-12-18 until owner runs `deploy_to_live.bat` or commits/pushes `index.html`, `sitemap.xml`, `llms.txt`, and `automation-logs/seo-state.md` + deploys to Vercel production).
+- **Deployment:** **STAGED LOCALLY (Post-Deploy Review & GBP Sync Update, 2026-12-19)** — Prior P0/P1 commit `285dae1` was pushed & deployed to Vercel by owner; subsequently updated `index.html` (`Write a review` -> `https://g.page/r/CXHpoG2Dju_9EBM/review`, synced all 25 real GBP reviews at `5.0 ★` rating from `google.com`, saved snapshot in `automation-logs/gbp-reviews.json`) plus `llms.txt`, `.vercelignore`, `scripts/sync-gbp-reviews.mjs`, and `.github/workflows/sync-gbp-reviews.yml` (Option B declined by Google API criteria for single-location Gmail account). Ready to commit, push, and deploy to Vercel.
 - **Rollback Notes:** `git revert HEAD` (or `git checkout 1bd9a0c -- index.html sitemap.xml llms.txt automation-logs/seo-state.md`).
 - **Next Queued Priority:** Monitor `/` performance (metadata locked until `2027-01-18`); on next eligible content cadence window, create first dedicated service page (`/sciatica-treatment-jaipur.html` or `/womens-health-physiotherapy-jaipur.html`).
 
