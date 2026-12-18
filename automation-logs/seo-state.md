@@ -3,7 +3,7 @@
 **Website:** `https://frameandfunctionphysio.com/`
 **Workspace:** `C:\Users\Himanshu Yadav\.gemini\antigravity\scratch\frameandfunctionphysio`
 **Practitioner:** Dr. Gargi Jaimini (PT) — Solo Practitioner
-**Last Updated:** 2026-12-18
+**Last Updated:** 2026-12-19
 
 ---
 
@@ -23,12 +23,12 @@
 
 | Page / Resource | Last Audited | Last Technical Fix | Last Metadata/Copy Edit | Metadata Cooldown Expiry | Notes |
 |---|---|---|---|---|---|
-| `/` (`index.html`) | 2026-12-18 | 2026-12-18 | None (baseline preserved) | Ready (no metadata edit made) | Added missing `<!DOCTYPE html><html lang="en-IN">`; fixed duplicate `id="enquiry"` |
-| `/robots.txt` | 2026-12-18 | — | — | N/A | HTTP 200; allows Googlebot, Bingbot, GPTBot, ChatGPT-User, PerplexityBot, Applebot, ClaudeBot; points to sitemap |
-| `/sitemap.xml` | 2026-12-18 | 2026-12-18 | — | N/A | Updated `<lastmod>` from `2026-10-22` to `2026-12-18` |
-| `/llms.txt` | 2026-12-18 | 2026-12-18 (created) | — | N/A | Created factual clinic summary; live returns 404 until deployed |
+| `/` (`index.html`) | 2026-12-19 | 2026-12-19 | 2026-12-19 | 2027-01-18 (30-day cooldown) | P0 solo-practitioner & `Mon – Sun` timings fixes; P1 `<title>` (57c), `<meta description>` (148c), credentials/GEO enrichment, `BreadcrumbList`, 8-Q&A 1-to-1 `FAQPage` sync; removed unused Google Fonts preconnects |
+| `/robots.txt` | 2026-12-19 | — | — | N/A | Verified clean; allows Googlebot, Bingbot, GPTBot, ChatGPT-User, PerplexityBot, Applebot, ClaudeBot; points to sitemap |
+| `/sitemap.xml` | 2026-12-19 | 2026-12-19 | — | N/A | Updated `<lastmod>` to `2026-12-19` |
+| `/llms.txt` | 2026-12-19 | 2026-12-19 | — | N/A | Synced `Mon – Sun` clinic hours, Google Reviews link, and `Last Updated: 2026-12-19` |
 
-**Last Substantive Content Addition:** None yet (tracked for max 1–2/week cadence).
+**Last Substantive Content Addition:** 2026-12-19 (Added verified credentials/registration block in `#about` & `#team`, plus Women's Health & winter joint stiffness AEO Q&A alignment in `#faq` on `/`; tracked for max 1–2/week cadence).
 
 ---
 
@@ -53,29 +53,42 @@
 
 ## 4. Prioritized Backlog
 
-### P0 — Owner-Approved Next-Run Fixes (Queued for Next Scheduled Run)
-1. **Solo Practitioner Guardrail Cleanup (`index.html` `#team` & clinic copy):** **OWNER CONFIRMED (2026-12-18):** Remove the `Dr. [CONSULTANT_NAME] — Consultant Physiotherapist — Joining Soon` placeholder card from `#team` and align `#team` / plural clinic copy (`"Our tools and space"`, `"Our approach"`, `"We stay with you"`) to solo practitioner **Dr. Gargi Jaimini (PT)** (do not alter real patient review quotes).
-2. **Clinic Timings Alignment (`index.html`):** **OWNER CONFIRMED (2026-12-18):** Keep clinic timings as **10:00 AM – 8:00 PM, Monday to Sunday (`Mon – Sun`)** everywhere — update the top notice bar (`Mon – Sat` -> `Mon – Sun`) so it matches visible FAQ #4 and JSON-LD `openingHoursSpecification`.
+### P0 — Owner-Approved Fixes (Completed 2026-12-19)
+1. **Solo Practitioner Guardrail Cleanup (`index.html`):** **COMPLETED (2026-12-19):** Removed `Dr. [CONSULTANT_NAME] — Joining Soon` placeholder card from `#team`, converted `#team` to single-card Dr. Gargi Jaimini (PT) spotlight with verified credentials, and aligned clinic copy (`#home`, `#about`, `#therapies`, `.conditions`, `#clinic`, `.recovery`, `#reviews` eyebrow, `#faq`, `#enquiry` placeholder, and `.clinical-specialties-section`) to solo practitioner (real patient review quotes preserved untouched).
+2. **Clinic Timings Alignment (`index.html`):** **COMPLETED (2026-12-19):** Updated top notice bar (`Mon – Sat` -> `Mon – Sun`) and `#contact` (`10am – 8pm` -> `10:00 AM – 8:00 PM (Mon – Sun)`), matching visible FAQ #6 and JSON-LD `openingHoursSpecification`.
 
-### P1 — High-Impact SEO, AEO & GEO Upgrades (Subject to 14–30 Day Cooldown)
-1. **Meta Title & Description Optimization:**
-   - Current `<title>` is 92 chars (SERP truncation risk); tighten to ~55–60 chars targeting Panchyawala/Jaipur physiotherapy intent.
-   - Current `<meta name="description">` is 324 chars (SERP truncation risk); tighten to ~145–160 chars.
-   - Clean up bloated `<meta name="keywords">` (22 phrases).
-2. **Verified Credentials & Entity Enrichment (GEO):**
-   - Incorporate verified credentials (`MPT (Sports & Orthopedics)`, `Women's Health certification`, `RCAP & NCAHP registered`, `SDMH and Durlabhji internship`) into visible About/Doctor section and JSON-LD `Person` (`#dr-gargi`).
-   - Add verified Justdial and Google Business Profile (`maps.app.goo.gl` / `share.google`) URLs to `sameAs` if desired (only active verified profiles).
-3. **AEO FAQ Alignment:**
-   - Synchronize visible `#faq` accordion questions (currently 7 questions) and `FAQPage` JSON-LD (currently 8 slightly differently worded questions) so schema strictly mirrors visible on-page Q&As with concise 40–60 word direct answers.
+### P1 — High-Impact SEO, AEO & GEO Upgrades (Completed 2026-12-19; `/` now in 30-day cooldown until 2027-01-18)
+1. **Meta Title & Description Optimization (`index.html`):** **COMPLETED (2026-12-19):** Tightened `<title>` from 92 chars to 57 chars (`Physiotherapist in Panchyawala, Jaipur | Frame & Function`), tightened `<meta name="description">` from 324 chars to 148 chars, trimmed bloated keywords list, and aligned OG/Twitter tags.
+2. **Verified Credentials & Entity Enrichment (GEO):** **COMPLETED (2026-12-19):** Added `MPT (Sports & Orthopedics)`, `Women's Health certification`, `RCAP & NCAHP` registration, and `SDMH & Durlabhji` internship experience to `#about`, `#team`, and JSON-LD `Person` (`#dr-gargi`) `hasCredential`; removed keyword-spam `alternateName` entries; added verified Google Maps / Reviews URLs to `sameAs`; added `BreadcrumbList` node.
+3. **AEO FAQ Alignment:** **COMPLETED (2026-12-19):** Synchronized visible `#faq` accordion and `FAQPage` JSON-LD 1-for-1 (8 matching Q&As with concise 40–60 word answers covering fees, women's health, winter joint stiffness/sciatica, timings, and home visits, plus non-diagnostic assessment note).
 
-### P2 — Performance, Accessibility & Cleanup
-1. Add explicit `width` and `height` attributes to the 15 `<img>` elements missing dimensions (`/img/*.webp` and therapy icons) to prevent CLS.
-2. Remove unused `fonts.googleapis.com` / `fonts.gstatic.com` `<link rel="preconnect">` tags (no Google Font CSS is loaded) or verify font loading.
-3. Audit/remove unused legacy Vite/React bundle files in `assets/` (`home-*.js`, `entry.client-*.js`, etc.) if no longer needed.
+### P2 — Performance, Accessibility & Content Expansion (Next Backlog)
+1. Create first dedicated high-intent service page (e.g., `/sciatica-treatment-jaipur.html` or `/womens-health-physiotherapy-jaipur.html`) once 1–2/week content cadence permits, matching clinic design/NAP/CTA with `FAQPage` + `BreadcrumbList` JSON-LD, internal link from `/`, and `sitemap.xml` / `llms.txt` updates.
+2. Measure intrinsic dimensions of `/img/*.webp` and Hostinger therapy icons before adding explicit `width`/`height` attributes (CSS currently sets fixed heights).
+3. Audit/remove unused legacy Vite/React bundle files in `assets/` (`home-*.js`, `entry.client-*.js`, etc.) if confirmed unused.
+4. Remove dead legacy `enrichFaq()` script block (`index.html` lines 2130–2178) in a future safe cleanup pass.
 
 ---
 
 ## 5. Run History
+
+### 2026-12-19 — DAILY SCHEDULED
+- **Mode:** `DAILY SCHEDULED`
+- **Telemetry:** Telemetry not connected (no GA4 API credentials or GSC CSV exports in `automation-logs/gsc/`).
+- **Web Research:** Checked Jaipur seasonal winter joint pain, sciatica, and sports injury trends plus 2026 Google SEO/AEO/GEO (`llms.txt`, `FAQPage`, `LocalBusiness` entity) best practices.
+- **Files Modified:**
+  - `index.html`:
+    - P0: Removed `Dr. [CONSULTANT_NAME] — Joining Soon` card from `#team`; converted `#team` to solo-practitioner spotlight for Dr. Gargi Jaimini (PT) with verified credentials; aligned plural clinic copy (`#home`, `#about`, `#therapies`, `.conditions`, `#clinic`, `.recovery`, `#reviews` eyebrow, `#faq`, `#enquiry` placeholder, `.clinical-specialties-section`); updated top notice bar (`Mon – Sat` -> `Mon – Sun`) and `#contact` timings (`10:00 AM – 8:00 PM (Mon – Sun)`).
+    - P1 SEO: Tightened `<title>` (`92c` -> `57c`: `Physiotherapist in Panchyawala, Jaipur | Frame & Function`) and `<meta name="description">` (`324c` -> `148c`); trimmed `<meta name="keywords">`; aligned OG/Twitter tags; `/` entered 30-day metadata cooldown until `2027-01-18`.
+    - P1 GEO: Enriched `#about`, `#team`, and JSON-LD `Person` (`#dr-gargi`) with `MPT (Sports & Orthopedics)`, `Women's Health certification`, `RCAP & NCAHP` registration, and `SDMH & Durlabhji` internship experience; cleaned spammy `alternateName` entries; added `BreadcrumbList` node; added verified Google Maps/Reviews URLs to `sameAs`.
+    - P1 AEO: Synchronized visible `#faq` and `FAQPage` JSON-LD 1-for-1 (8 Q&As, concise 40–60 word answers covering fees, women's health, winter joint stiffness/sciatica, timings, and home visits, plus non-diagnostic assessment note).
+    - P2 Tech: Removed unused `fonts.googleapis.com` / `fonts.gstatic.com` `<link rel="preconnect">` tags.
+  - `sitemap.xml`: Updated `<lastmod>` to `2026-12-19`.
+  - `llms.txt`: Added `Mon – Sun` clinic hours, Google Reviews URL, and `Last Updated: 2026-12-19`.
+- **Validation:** Verified HTML structure, unique IDs, `<title>`/`<meta description>` lengths, 8-item visible-to-JSON-LD FAQ parity, and NAP/hours consistency across `index.html`, `sitemap.xml`, and `llms.txt`.
+- **Deployment:** **STAGED LOCALLY** (unattended `run_command` permission denied for `git add/commit/push` and Vercel CLI deploy; live site `https://frameandfunctionphysio.com` still serves commit `1bd9a0c` from 2026-12-18 until owner runs `deploy_to_live.bat` or commits/pushes `index.html`, `sitemap.xml`, `llms.txt`, and `automation-logs/seo-state.md` + deploys to Vercel production).
+- **Rollback Notes:** `git revert HEAD` (or `git checkout 1bd9a0c -- index.html sitemap.xml llms.txt automation-logs/seo-state.md`).
+- **Next Queued Priority:** Monitor `/` performance (metadata locked until `2027-01-18`); on next eligible content cadence window, create first dedicated service page (`/sciatica-treatment-jaipur.html` or `/womens-health-physiotherapy-jaipur.html`).
 
 ### 2026-12-18 — TEST RUN (Initial Baseline)
 - **Mode:** `TEST RUN`
