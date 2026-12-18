@@ -53,9 +53,9 @@
 
 ## 4. Prioritized Backlog
 
-### P0 — Guardrail & Accuracy Issues (Needs Owner Confirmation or Next Scheduled Run)
-1. **Solo Practitioner Guardrail Violation (`index.html` `#team` section):** Contains `"Meet the team"` heading and a placeholder card `Dr. [CONSULTANT_NAME] — Consultant Physiotherapist — Joining Soon`, plus plural phrasing (`"Our tools and space"`, `"Our approach"`, `"We stay with you"`). Remove placeholder card and align copy to solo practitioner Dr. Gargi Jaimini (PT) (do not alter real patient review quotes).
-2. **Clinic Timings Discrepancy (`index.html`):** Top notice bar displays `10 AM – 8 PM • Mon – Sat`, while JSON-LD `openingHoursSpecification` and visible FAQ #4 state `Monday to Sunday` (7 days). Confirm actual clinic days with owner and unify.
+### P0 — Owner-Approved Next-Run Fixes (Queued for Next Scheduled Run)
+1. **Solo Practitioner Guardrail Cleanup (`index.html` `#team` & clinic copy):** **OWNER CONFIRMED (2026-12-18):** Remove the `Dr. [CONSULTANT_NAME] — Consultant Physiotherapist — Joining Soon` placeholder card from `#team` and align `#team` / plural clinic copy (`"Our tools and space"`, `"Our approach"`, `"We stay with you"`) to solo practitioner **Dr. Gargi Jaimini (PT)** (do not alter real patient review quotes).
+2. **Clinic Timings Alignment (`index.html`):** **OWNER CONFIRMED (2026-12-18):** Keep clinic timings as **10:00 AM – 8:00 PM, Monday to Sunday (`Mon – Sun`)** everywhere — update the top notice bar (`Mon – Sat` -> `Mon – Sun`) so it matches visible FAQ #4 and JSON-LD `openingHoursSpecification`.
 
 ### P1 — High-Impact SEO, AEO & GEO Upgrades (Subject to 14–30 Day Cooldown)
 1. **Meta Title & Description Optimization:**
@@ -88,4 +88,4 @@
 - **Validation:** HTML DOCTYPE/root tags, ID uniqueness, hash links, JSON-LD syntax, and `sitemap.xml`/`llms.txt` all passed.
 - **Deployment:** Live on Vercel production (`https://frameandfunctionphysio.com`, deployment `dpl_7jcRXLBshad9hqTkgsm2wYXUt68j`, GitHub commit `1bd9a0c` on `origin master`). Verified live `<!DOCTYPE html>`, `<html lang="en-IN">`, `/llms.txt`, and `/sitemap.xml`.
 - **Rollback Notes:** `git checkout -- index.html sitemap.xml` and delete `llms.txt` + `automation-logs/seo-state.md`.
-- **Next Queued Priority:** Resolve P0 solo-practitioner `#team` placeholder (`Dr. [CONSULTANT_NAME]`) and timings consistency (`Mon–Sat` vs `Mon–Sun`), then execute first P1 SEO/AEO/GEO metadata & entity pass on `/`.
+- **Next Queued Priority:** Execute owner-confirmed P0 fixes in `index.html` (remove `Dr. [CONSULTANT_NAME]` placeholder & plural clinic copy; update top notice bar timings to `Mon – Sun` `10 AM – 8 PM`), then apply P1 SEO/AEO/GEO metadata, verified credentials (`MPT`, `Women's Health`, `RCAP`, `NCAHP`, `SDMH`, `Durlabhji`), and `FAQPage` alignment on `/`.
